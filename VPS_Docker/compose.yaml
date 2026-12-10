@@ -1,0 +1,17 @@
+services:
+  vps:
+    build:
+      context: .
+      args:
+        USERNAME: ${VPS_USER:?Set VPS_USER in .env}
+        PASSWORD: ${VPS_PASSWORD:?Set VPS_PASSWORD in .env}
+    container_name: debian-vps
+    hostname: debian-vps
+    ports:
+      - "${SSH_PORT:-2222}:22"
+    volumes:
+      - home:/home/${VPS_USER}
+    restart: unless-stopped
+
+volumes:
+  home:
